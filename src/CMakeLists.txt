@@ -1545,7 +1545,6 @@ if(STRICT_WARNINGS)
 			/wd4267 # conversion with possible loss of data
 			/wd4310 # cast truncates constant value
 			/wd4324 # structure was padded due to alignment specifier
-			/wd4389 # signed/unsigned mismatch
 			/wd4456 # declaration hides previous local declaration
 			/wd4457 # declaration hides function parameter
 			/wd4458 # declaration hides class member
@@ -1575,7 +1574,6 @@ if(STRICT_WARNINGS)
 			-Wno-error=pedantic
 			-Wno-error=return-type
 			-Wno-error=sequence-point
-			-Wno-error=sign-compare
 			-Wno-error=strict-aliasing
 			-Wno-error=switch
 			-Wno-error=type-limits
@@ -1597,7 +1595,6 @@ if(STRICT_WARNINGS)
 					-Wno-error=nontrivial-memcall
 				>
 				$<$<CXX_COMPILER_ID:AppleClang>:
-					-Wno-error=c++11-narrowing
 					-Wno-error=vla-cxx-extension
 				>
 			>
