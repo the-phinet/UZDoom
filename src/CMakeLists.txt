@@ -1559,8 +1559,6 @@ if(STRICT_WARNINGS)
 			-Wno-error=cast-function-type
 			-Wno-error=deprecated-declarations
 			-Wno-error=enum-compare
-			-Wno-error=format
-			-Wno-error=format-extra-args
 			-Wno-error=free-nonheap-object
 			-Wno-error=ignored-attributes
 			-Wno-error=implicit-fallthrough
