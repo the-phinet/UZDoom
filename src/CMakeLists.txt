@@ -1588,9 +1588,6 @@ if(STRICT_WARNINGS)
 				$<$<VERSION_GREATER_EQUAL:$<CXX_COMPILER_VERSION>,20>:
 					-Wno-error=nontrivial-memcall
 				>
-				$<$<CXX_COMPILER_ID:AppleClang>:
-					-Wno-error=vla-cxx-extension
-				>
 			>
 			$<$<CXX_COMPILER_ID:GNU>:
 				-Wno-error=dangling-pointer
