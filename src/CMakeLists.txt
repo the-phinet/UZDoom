@@ -1577,13 +1577,11 @@ if(STRICT_WARNINGS)
 			-Wno-error=unused-function
 			-Wno-error=unused-local-typedefs
 			-Wno-error=unused-parameter
-			-Wno-error=unused-result
 			-Wno-error=unused-value
 			-Wno-error=unused-variable
 			$<$<OR:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_ID:AppleClang>>:
 				-Wno-error=constant-conversion
 				-Wno-error=deprecated-anon-enum-enum-conversion
-				-Wno-error=reorder-ctor
 				$<$<VERSION_GREATER_EQUAL:$<CXX_COMPILER_VERSION>,20>:
 					-Wno-error=nontrivial-memcall
 				>
