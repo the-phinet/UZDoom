@@ -1584,7 +1584,6 @@ if(STRICT_WARNINGS)
 			$<$<OR:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_ID:AppleClang>>:
 				-Wno-error=constant-conversion
 				-Wno-error=deprecated-anon-enum-enum-conversion
-				-Wno-error=inconsistent-missing-override
 				-Wno-error=reorder-ctor
 				-Wno-error=unused-lambda-capture
 				-Wno-error=unused-private-field
