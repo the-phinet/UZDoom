@@ -1435,14 +1435,15 @@ else()
 endif()
 
 add_custom_command(TARGET zdoom POST_BUILD
+	COMMAND ${CMAKE_COMMAND} -E make_directory "${ZDOOM_RESOURCE_DIR}"
+	COMMAND ${CMAKE_COMMAND} -E rm -rf "${ZDOOM_RESOURCE_DIR}/soundfonts"
 	COMMAND ${CMAKE_COMMAND} -E copy_directory
 		"${CMAKE_SOURCE_DIR}/soundfont"
 		"${ZDOOM_RESOURCE_DIR}/soundfonts"
-
+	COMMAND ${CMAKE_COMMAND} -E rm -rf "${ZDOOM_RESOURCE_DIR}/fm_banks"
 	COMMAND ${CMAKE_COMMAND} -E copy_directory
 		"${CMAKE_SOURCE_DIR}/fm_banks"
 		"${ZDOOM_RESOURCE_DIR}/fm_banks"
-
 	VERBATIM
 )
 
@@ -1455,9 +1456,13 @@ if( WIN32 )
 else()
 	set( INSTALL_SOUNDFONT_PATH share/games/${ZDOOM_EXE_NAME} CACHE STRING "Directory where soundfonts and WOPL/WOPN banks will be placed during install." )
 endif()
-install(DIRECTORY "${PROJECT_BINARY_DIR}/soundfonts" "${PROJECT_BINARY_DIR}/fm_banks"
-		DESTINATION ${INSTALL_SOUNDFONT_PATH}
-		COMPONENT "Soundfont_Resources")
+install(
+	DIRECTORY
+		"${ZDOOM_RESOURCE_DIR}/soundfonts"
+		"${ZDOOM_RESOURCE_DIR}/fm_banks"
+	DESTINATION "${INSTALL_SOUNDFONT_PATH}"
+	COMPONENT "Soundfont_Resources"
+)
 
 # Install Linux desktop launcher, icon and metadata
 if( UNIX AND NOT APPLE )
