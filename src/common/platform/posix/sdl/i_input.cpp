@@ -39,6 +39,7 @@
 #include "keydef.h"
 #include "m_haptics.h"
 #include "m_joy.h"
+#include "printf.h"
 #include "tarray.h"
 #include "utf8.h"
 #include "v_video.h"
@@ -268,6 +269,20 @@ static void MouseRead ()
 	if (joykey_stop_conflict > 0) return;
 
 	PostMouseMove (x, y);
+}
+
+inline void LogControllerUpdate(const SDL_ControllerDeviceEvent &ev)
+{
+	const char *name = SDL_GameControllerNameForIndex(ev.type);
+	const char *type = "?";
+	switch (ev.type)
+	{
+	case SDL_CONTROLLERDEVICEREMAPPED: type = "mapped"; break;
+	case SDL_CONTROLLERDEVICEREMOVED: type = "removed"; break;
+	case SDL_CONTROLLERDEVICEADDED: type = "added"; break;
+	case SDL_CONTROLLERSTEAMHANDLEUPDATED: type = "steam_handle_updated"; break;
+	}
+	Printf("SDL:GameController: %s %s\n", type, name);
 }
 
 static void I_CheckNativeMouse ()
@@ -650,6 +665,7 @@ void MessagePump (const SDL_Event &sev)
 	case SDL_CONTROLLERDEVICEADDED:
 		if (sev.type == SDL_JOYDEVICEADDED && SDL_IsGameController(sev.jdevice.which)) // DeviceIndex Here
 			break; // skip double event
+		LogControllerUpdate(sev.cdevice);
 		I_UpdateDeviceList();
 		event.type = EV_DeviceChange;
 		D_PostEvent (&event);
@@ -660,6 +676,7 @@ void MessagePump (const SDL_Event &sev)
 	case SDL_CONTROLLERDEVICEREMAPPED:
 		if (sev.type == SDL_JOYDEVICEREMOVED && SDL_GameControllerFromInstanceID(sev.jdevice.which))
 			break; // skip double event
+		LogControllerUpdate(sev.cdevice);
 		I_UpdateDeviceList();
 		event.type = EV_DeviceChange;
 		D_PostEvent (&event);
