@@ -246,9 +246,27 @@ int FStartupSelectionInfo::SaveInfo()
 FString GameUUID;
 static FRandom pr_uuid("GameUUID");
 
+// UUID Version 7
+// RFC 9562
 FString GenerateUUID()
 {
+	using namespace std::chrono;
+	const uint64_t ms = static_cast<uint64_t>(
+		duration_cast<milliseconds>(system_clock::now().time_since_epoch()).count()
+	) & 0xFFFF'FFFF'FFFFull;
+	const uint32_t r1 = pr_uuid.GenRand32();
+	const uint32_t r2 = pr_uuid.GenRand32();
+	const uint32_t r3 = pr_uuid.GenRand32();
+
 	FString uuid;
-	uuid.AppendFormat("%08X-%04X-4%03X-9%03X-%08X%04X", pr_uuid.GenRand32(), pr_uuid(UINT16_MAX), pr_uuid(4095), pr_uuid(4095), pr_uuid.GenRand32(), pr_uuid(UINT16_MAX));
+	uuid.AppendFormat(
+		"%08X-%04X-7%03X-%04X-%04X%08X",
+		static_cast<uint32_t>(ms >> 16),
+		static_cast<uint16_t>(ms & 0xFFFFu),
+		static_cast<uint16_t>(r1 & 0x0FFFu),
+		static_cast<uint16_t>(0x8000u | r2 >> 18),
+		static_cast<uint16_t>(r2 & 0xFFFFu),
+		static_cast<uint32_t>(r3)
+	);
 	return uuid;
 }
