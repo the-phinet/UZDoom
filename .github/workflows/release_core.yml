@@ -99,9 +99,9 @@ jobs:
           move "${artifact}"/*.pdb.zip "${name}.pdb.zip" _
           move "${artifact}"/*.zip "${name}.zip" windows
 
-          artifact='artifacts/MacOS Release'
-          name='UZDoom-${{ inputs.title }}-MacOS-ARM64'
-          move "${artifact}"/*.dmg "${name}.dmg" macos
+          # artifact='artifacts/MacOS Release'
+          # name='UZDoom-${{ inputs.title }}-MacOS-ARM64'
+          # move "${artifact}"/*.dmg "${name}.dmg" macos
 
           artifact='artifacts/Linux Release/'
           name='UZDoom-${{ inputs.title }}-Linux-x86_64'
